@@ -10,8 +10,10 @@ all: coolimg
 coolimg: $(OBJ)
 	$(CC) -o $@ $^ $(LDFLAGS)
 
+
 %.o: %.c
 	$(CC) -c -o $@ $< $(CFLAGS)
+
 
 clean:
 	rm -rf $(OBJ) ./coolimg
