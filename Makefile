@@ -1,6 +1,8 @@
 CC = clang
 CFLAGS = -Wall -Wextra -ggdb
-LDFLAGS = -lm -L/usr/local/lib -l:libraylib.a
+#CFLAGS += -I/home/hammer/dev/thirdparty/raylib/src
+#LDFLAGS = -lm -L. -l:raylib.dll 
+LDFLAGS = -lm -L/usr/local/lib -l:libraylib.a -lGL
 
 SRC = $(wildcard src/*.c)
 OBJ = $(SRC:.c=.o)
