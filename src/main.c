@@ -30,6 +30,7 @@ void strtolower(char *str)
 
 int main(int argc, char **argv)
 {
+	SetTraceLogLevel(LOG_NONE);
 	InitWindow(800, 600, "coolimg");
 	
 	Font font = LoadFontEx("fonts/Iosevka-Regular.ttf", 48, 0, 0);
@@ -43,16 +44,26 @@ int main(int argc, char **argv)
 				strcpy(fn, argv[i]);
 				strtok(fn, ".");
 				const char *extension = strtok(NULL, ".");
-				//strtolower(extension);
-				if (strcmp(extension, "png") == 0 || strcmp(extension, "jpg") == 0 || strcmp(extension, "jpeg") == 0 || strcmp(extension, "bmp") == 0 || strcmp(extension, "ppm") == 0 || strcmp(extension, "pbm") == 0 ||
-					strcmp(extension, "PNG") == 0 || strcmp(extension, "JPG") == 0 || strcmp(extension, "JPEG") == 0 || strcmp(extension, "BMP") == 0 || strcmp(extension, "PPM") == 0 || strcmp(extension, "PBM") == 0) {
+				strtolower(extension);
+				if (strcmp(extension, "png") == 0 || strcmp(extension, "jpg") == 0 || strcmp(extension, "jpeg") == 0 || strcmp(extension, "bmp") == 0 || strcmp(extension, "ppm") == 0 || strcmp(extension, "pbm") == 0) {
 					Texture2D cur = LoadTexture(argv[i]);
 					nob_da_append(&imgs, cur);
 					nob_da_append(&imgs.paths, argv[i]);
 				}
 			}
+			else if (strcmp(argv[i], "-version") == 0) {
+				fprintf(stderr, "coolimg v4.0.0\n");
+				return 1;
+			}
+			else if (strcmp(argv[i], "-help") == 0) {
+				fprintf(stderr, "coolimg v4.0.0\n");
+				fprintf(stderr, "usage: coolimg [options] [files]\n");
+				fprintf(stderr, "options:\n");
+				fprintf(stderr, "    -help       this\n");
+				fprintf(stderr, "    -version    print version info\n");
+				return 1;
+			}
 		}
-		// TODO: other options
 	}
 
 	SetWindowState(FLAG_WINDOW_RESIZABLE);
@@ -83,7 +94,7 @@ int main(int argc, char **argv)
 		if 		(GuiButton((Rectangle) {btn1pos.x, btn1pos.y, 144, 48}, "<--")) current_idx--;
 		else if (GuiButton((Rectangle) {btn2pos.x, btn2pos.y, 144, 48}, "-->")) current_idx++;
 
-		if (current_idx > imgs.count) current_idx = imgs.count;
+		if (current_idx > imgs.count-1) current_idx = imgs.count-1;
 		if (current_idx < 0) current_idx = 0;
 
 
